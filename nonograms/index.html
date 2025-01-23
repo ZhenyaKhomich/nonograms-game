@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="src/css/style.css">
+	<title>Nonograms</title>
+</head>
+
+<body>
+	<div class="container">
+		<div class="block-one">
+			<div class="levels">
+				<input type="radio" id="easy" name="level">
+				<label for="easy">Easy</label>
+				<input type="radio" id="norm" name="level">
+				<label for="norm">Norm</label>
+				<input type="radio" id="hard" name="level">
+				<label for="hard">Hard</label>
+			</div>
+			<div class="shablons">
+				<select name="shablon" id="">
+				<option value="">Жираф</option>
+				<option value="">Крокадил</option>
+				<option value="">Часы</option>
+				<option value="">Лук</option>
+				<option value="">Стрела</option>
+				</select>
+			</div>
+			<div class="timer">XX:XX</div>
+		</div>
+
+		<div id="block-two" class="block-two">
+			<div class="block-two-top">
+				<div class="empty"></div>
+				<div class="hintsTop">
+					<div class="hint">2</div>
+					<div class="hint">1</div>
+				</div>
+			</div>
+			<!-- <div class="block-two-bottom"></div> -->
+			<!-- <div class="hintsLeft">
+				<div class="hintsLeftString">
+					
+					<div class="hint">2</div>
+					<div class="hint">1</div>
+				</div>
+				<div class="hintsLeftString">
+					<div class="hint">1</div>
+					<div class="hint">3</div>
+					<div class="hint">2</div>
+				</div>
+			</div> -->
+			<!-- <div id="gameField" class="gameField">
+
+				<div class="point"></div>
+			
+			</div> -->
+		</div>
+	</div>
+
+	<script src="src/js/app.js" type="module"></script>
+</body>
+
+</html>
