@@ -6,7 +6,7 @@ export class StartGame {
 	constructor(levels) {
 		this.levels = levels;
 
-    new CreateElement(this.levels[1][0]);
+    new CreateElement(this.levels[0][0]);
 
 	}
 
