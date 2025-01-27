@@ -4,15 +4,28 @@
 }
 
 .block-one {
-  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
 }
+
+.block-one-left {
+  display: flex;
+  flex-direction: column;
+}
+
+
 
 .levels {
   padding: 0;
 }
 
 input {
-  padding: 0;
+  appearance: none;
+}
+
+input:checked + label {
+  background-color: brown;
 }
 
 label {
@@ -33,6 +46,11 @@ option {
 
 .timer {
   padding: 0;
+}
+
+.block-one-right {
+  display: flex;
+  flex-direction: column;
 }
 
 .block-two {
@@ -56,7 +74,6 @@ option {
 
 .empty {
   background-color: rgb(61, 67, 61);
- 
 }
 
 .hintsTopBlock {
@@ -65,7 +82,7 @@ option {
   background-color: rgb(88, 156, 88);
   border: 1px solid red;
   border-top: none;
-  border-bottom: none;
+  border-bottom: 5px solid red;
 
 }
 
@@ -108,7 +125,7 @@ option {
   height: 100px;
   width: 100%;
   border: 1px solid red;
-  border-right: none;
+  border-right: 5px solid red;
   border-left: none;
 }
 

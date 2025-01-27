@@ -38,7 +38,8 @@ export class CreateElement {
 
         const point = document.createElement("div");
         point.classList.add("point");
-        point.innerHTML = levels[i][t];
+        // point.innerHTML = levels[i][t];
+        point.setAttribute('num', levels[i][t]);
         gameFields[this.gameFieldCount].append(point);
       }
     }
@@ -58,7 +59,8 @@ export class CreateElement {
 
     for (let i = 0; i < gameFields.length; i++) {
       for (let t = 0; t < gameFields[i].children.length; t++) {
-        let value = gameFields[i].children[t].innerText;
+        // let value = gameFields[i].children[t].innerText;
+        let value = gameFields[i].children[t].getAttribute('num');
 
         if (linefield.length <= i) {
           lineCol = 5;
@@ -222,45 +224,76 @@ export class CreateElement {
   }
 
   createBlocks() {
-    const container = document.createElement("div");
-    container.classList.add("container");
+    // const container = document.createElement("div");
+    // container.classList.add("container");
 
-    const blockOne = document.createElement("div");
-    blockOne.classList.add("block-one");
+    // const blockOne = document.createElement("div");
+    // blockOne.classList.add("block-one");
 
-    const levels = document.createElement("div");
-    levels.classList.add("levels");
-    ["easy", "norm", "hard"].forEach((level) => {
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.id = level;
-      input.name = "level";
+    // const blockOneLeft = document.createElement("div");
+    // blockOneLeft.classList.add("block-one-left");
 
-      const label = document.createElement("label");
-      label.setAttribute("for", level);
-      label.textContent = level.charAt(0).toUpperCase() + level.slice(1);
+    // const levels = document.createElement("div");
+    // levels.classList.add("levels");
+    // ["easy", "norm", "hard"].forEach((level) => {
+    //   const input = document.createElement("input");
+    //   input.type = "radio";
+    //   input.id = level;
+    //   input.name = "level";
+    //   input.classList.add('input-level');
+    //   if(level === 'easy') {
+    //     input.setAttribute('checked', 'true');
+    //   }
 
-      levels.append(input, label);
-    });
+    //   const label = document.createElement("label");
+    //   label.setAttribute("for", level);
+    //   label.textContent = level.charAt(0).toUpperCase() + level.slice(1);
 
-    const shablons = document.createElement("div");
-    shablons.classList.add("shablons");
-    const select = document.createElement("select");
-    select.name = "shablon";
-    ["Жираф", "Крокодил", "Часы", "Лук", "Стрела"].forEach((item) => {
-      const option = document.createElement("option");
-      option.value = item;
-      option.textContent = item;
-      select.append(option);
-    });
+    //   levels.append(input, label);
+    // });
 
-    shablons.append(select);
+    // const shablons = document.createElement("div");
+    // shablons.classList.add("shablons");
+    // const select = document.createElement("select");
+    // select.name = "shablon";
+    // ["Жираф", "Крокодил", "Часы", "Лук", "Стрела"].forEach((item) => {
+    //   const option = document.createElement("option");
+    //   option.value = item;
+    //   option.textContent = item;
+    //   select.append(option);
+    // });
 
-    const timer = document.createElement("div");
-    timer.classList.add("timer");
-    timer.textContent = "XX:XX";
+    // shablons.append(select);
 
-    blockOne.append(levels, shablons, timer);
+    // const timer = document.createElement("div");
+    // timer.classList.add("timer");
+    // timer.textContent = "XX:XX";
+
+    // blockOneLeft.append(levels, shablons, timer);
+    // blockOne.append(blockOneLeft);
+
+    // const blockOneRight = document.createElement("div");
+    // blockOneRight.classList.add("block-one-right");
+
+    // const buttonRestart = document.createElement("button");
+    // buttonRestart.classList.add("button");
+    // buttonRestart.classList.add("button-restart");
+    // buttonRestart.innerText = 'Restart';
+
+    // const buttonSave = document.createElement("button");
+    // buttonSave.classList.add("button");
+    // buttonSave.classList.add("button-save");
+    // buttonSave.innerText = 'Save game';
+
+    // const buttonContinue = document.createElement("button");
+    // buttonContinue.classList.add("button");
+    // buttonContinue.classList.add("button-continue");
+    // buttonContinue.innerText = 'Continue game';
+
+    // blockOneRight.append(buttonRestart, buttonSave, buttonContinue);
+    // blockOne.append(blockOneRight);
+
+    const container = document.querySelector('.container');
 
     const blockTwo = document.createElement("div");
     blockTwo.id = "block-two";
@@ -328,7 +361,6 @@ export class CreateElement {
         const gameField = document.createElement("div");
         gameField.id = "gameField";
         gameField.classList.add("gameField");
-
         linefield.append(gameField);
       }
 
@@ -339,7 +371,7 @@ export class CreateElement {
     blockTwoWrap.append(blockTwoTop, blockTwoBottom);
     blockTwo.append(blockTwoWrap);
 
-    container.append(blockOne, blockTwo);
+    container.append(blockTwo);
     document.body.append(container);
   }
 }
