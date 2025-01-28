@@ -8,7 +8,7 @@ export class StartGame {
 		this.levels = levels;
 
 		this.createBlockOne()
-		console.log(this.levels)
+		// console.log(this.levels)
 
     new CreateElement(this.levels[0][0]);
 
@@ -48,7 +48,7 @@ export class StartGame {
     const select = document.createElement("select");
     select.name = "shablon";
 		let a = 0;
-    ["Жираф", "Крокодил", "Часы", "Лук", "Фонтан"].forEach((item) => {
+    ['Жираф','Сердце', 'Верблюд','Часы','Фонтан'].forEach((item) => {
       const option = document.createElement("option");
       option.value = item;
       option.textContent = item;
@@ -63,7 +63,52 @@ export class StartGame {
     timer.classList.add("timer");
     timer.textContent = "XX:XX";
 
-    blockOneLeft.append(levels, shablons, timer);
+    const details = document.createElement("details");
+    details.classList.add("details");
+
+    const summary = document.createElement("summary");
+    summary.classList.add("summary");
+    summary.innerText = 'Score';
+
+    details.append(summary);
+
+    for(let i = 0; i < 5; i++) {
+      const scoreLine = document.createElement("div");
+      scoreLine.classList.add("scoreLine");
+  
+      const scoreLineNumber = document.createElement("div");
+      scoreLineNumber.classList.add("scoreLineNumber");
+      scoreLineNumber.innerHTML = '1'
+  
+      const scoreLineName = document.createElement("div");
+      scoreLineName.classList.add("scoreLineName");
+      scoreLineName.innerHTML = '2'
+  
+      const scoreLineLevel = document.createElement("div");
+      scoreLineLevel.classList.add("scoreLineLevel");
+      scoreLineLevel.innerHTML = '3'
+  
+      const scoreLineTimer = document.createElement("div");
+      scoreLineTimer.classList.add("scoreLineTimer");
+      scoreLineTimer.innerHTML = '4'
+
+      if(i === 0) {
+        scoreLineNumber.innerHTML = 'Num';
+        scoreLineName.innerHTML = 'Picture';
+        scoreLineLevel.innerHTML = 'Level';
+        scoreLineTimer.innerHTML = 'Time'
+      }
+
+      scoreLine.append(scoreLineNumber, scoreLineName, scoreLineLevel, scoreLineTimer);
+      details.append(scoreLine);
+
+    }
+
+
+
+
+    
+    blockOneLeft.append(levels, shablons, timer, details);
     blockOne.append(blockOneLeft);
 
     const blockOneRight = document.createElement("div");
@@ -84,7 +129,17 @@ export class StartGame {
     buttonContinue.classList.add("button-continue");
     buttonContinue.innerText = 'Continue game';
 
-    blockOneRight.append(buttonRestart, buttonSave, buttonContinue);
+    const buttonAnswer = document.createElement("button");
+    buttonAnswer.classList.add("button");
+    buttonAnswer.classList.add("button-answer");
+    buttonAnswer.innerText = 'Answer game';
+
+    const buttonRandom = document.createElement("button");
+    buttonRandom.classList.add("button");
+    buttonRandom.classList.add("button-random");
+    buttonRandom.innerText = 'Random game';
+
+    blockOneRight.append(buttonRestart, buttonSave, buttonContinue, buttonAnswer, buttonRandom);
     blockOne.append(blockOneRight);
 
 		container.append(blockOne);

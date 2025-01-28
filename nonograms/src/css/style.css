@@ -48,6 +48,19 @@ option {
   padding: 0;
 }
 
+.details {
+  border: 1px solid red;
+}
+
+.summary {
+  border: 1px solid red;
+}
+
+.scoreLine {
+  display: flex;
+  gap: 5px;
+}
+
 .block-one-right {
   display: flex;
   flex-direction: column;
@@ -118,7 +131,7 @@ option {
   flex-direction: column;
   align-items: end;
   background-color: rgb(88, 156, 88);
-  max-width: 105px;
+  /* max-width: 105px; */
 }
 
 .hintsleftElement {
@@ -132,7 +145,6 @@ option {
 .hintsLeftString {
   display: flex;
   justify-content: end;
-  max-width: 105px;
 }
 
 .hintsLeftString:nth-child(5n) {
@@ -166,4 +178,36 @@ option {
   background-color: green;
   box-sizing: border-box;
   text-align: center;
+}
+
+.point.black {
+  background-color: rgb(15, 15, 15);
+}
+
+.point.cross {
+  background-color: aqua;
+  position: relative;
+}
+
+.point.cross::after {
+  content: '';
+  background-color: red;
+  min-width: 25px;
+  min-height: 2px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: rotate(45deg) translate(-3px, 1px);
+}
+
+.point.cross::before {
+  content: '';
+  background-color: red;
+  color:red;
+  min-width: 25px;
+  min-height: 2px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: rotate(-45deg) translate(-1.5px, -3px);
 }
