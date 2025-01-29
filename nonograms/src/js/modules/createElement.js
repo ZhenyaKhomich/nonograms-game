@@ -14,6 +14,7 @@ export class CreateElement {
     this.createPicture(this.levels);
     this.createHintsLeft();
     this.createHintsTop(this.levels);
+    this.createModalWindow();
   }
 
   choiceLinesElement() {
@@ -39,7 +40,7 @@ export class CreateElement {
         const point = document.createElement("div");
         point.classList.add("point");
         // point.innerHTML = levels[i][t];
-        point.setAttribute('num', levels[i][t]);
+        point.setAttribute("num", levels[i][t]);
         gameFields[this.gameFieldCount].append(point);
       }
     }
@@ -60,7 +61,7 @@ export class CreateElement {
     for (let i = 0; i < gameFields.length; i++) {
       for (let t = 0; t < gameFields[i].children.length; t++) {
         // let value = gameFields[i].children[t].innerText;
-        let value = gameFields[i].children[t].getAttribute('num');
+        let value = gameFields[i].children[t].getAttribute("num");
 
         if (linefield.length <= i) {
           lineCol = 5;
@@ -78,8 +79,8 @@ export class CreateElement {
 
     this.hintsLeft = lines;
 
-    this.sortEmptyValues(this.hintsLeft)
-  
+    this.sortEmptyValues(this.hintsLeft);
+
     const hintsLeftString = document.querySelectorAll(".hintsLeftString");
 
     this.addHints(hintsLeftString, this.hintsLeft);
@@ -110,30 +111,28 @@ export class CreateElement {
     let colCols = 1;
     let addStr = 0;
 
-    if(this.levels.length == 4) {
+    if (this.levels.length == 4) {
       colCols = 2;
-    } else if(this.levels.length == 9) {
+    } else if (this.levels.length == 9) {
       colCols = 3;
-    } 
+    }
 
     for (let i = 0; i < 5 * linefield.length; i++) {
       lines[`line${i}`] = [];
     }
 
-    if(colCols === 1) {
-      for(let i = 0; i < this.levels.length; i++) {
-        for(let k = 0; k < this.levels.length; k++) {
+    if (colCols === 1) {
+      for (let i = 0; i < this.levels.length; i++) {
+        for (let k = 0; k < this.levels.length; k++) {
           lines[`line${col + addStr}`].push(this.levels[k][col]);
         }
         col++;
-      } 
+      }
     } else {
-
-      for(let r = 0; r < this.levels.length; r++) {
+      for (let r = 0; r < this.levels.length; r++) {
         col = 0;
-        for(let i = 0; i < this.levels[r].length; i++) {
-
-          if(colCols === 3) {
+        for (let i = 0; i < this.levels[r].length; i++) {
+          if (colCols === 3) {
             if (r === 0 || r === 3 || r === 6) {
               addStr = 0;
             } else if (r === 1 || r === 4 || r === 7) {
@@ -141,25 +140,24 @@ export class CreateElement {
             } else if (r === 2 || r === 5 || r === 8) {
               addStr = 10;
             }
-          } else if(colCols === 2) {
+          } else if (colCols === 2) {
             if (r === 1 || r === 3) {
               addStr = 5;
             } else {
-              addStr = 0;  
+              addStr = 0;
             }
           }
-        
-            for(let k = 0; k < this.levels[r].length; k++) {
-              lines[`line${col + addStr}`].push(this.levels[r][k][col]);
-            }
-            col++;
-        } 
-        
+
+          for (let k = 0; k < this.levels[r].length; k++) {
+            lines[`line${col + addStr}`].push(this.levels[r][k][col]);
+          }
+          col++;
+        }
       }
     }
     this.hintsTop = lines;
 
-    this.sortEmptyValues(this.hintsTop)
+    this.sortEmptyValues(this.hintsTop);
 
     const hintsTopCol = document.querySelectorAll(".hintsTopCol");
 
@@ -183,18 +181,18 @@ export class CreateElement {
   }
 
   sortEmptyValues(arr) {
-    for(let line in arr) {
+    for (let line in arr) {
       let col = 0;
       let a = [];
       let colLines = arr[line].length;
-      for(let i = 0; i < line.length; i++) {
-        for(let k = 0; k < arr[line].length; k++) {
-          if(arr[line][k] == 0 && col > 0) {
+      for (let i = 0; i < line.length; i++) {
+        for (let k = 0; k < arr[line].length; k++) {
+          if (arr[line][k] == 0 && col > 0) {
             a.push(col);
             col = 0;
           } else if (arr[line][k] == 1) {
             col += 1;
-            if((k + 1) == colLines) {
+            if (k + 1 == colLines) {
               a.push(col);
               col = 0;
             }
@@ -293,7 +291,7 @@ export class CreateElement {
     // blockOneRight.append(buttonRestart, buttonSave, buttonContinue);
     // blockOne.append(blockOneRight);
 
-    const container = document.querySelector('.container');
+    const container = document.querySelector(".container");
 
     const blockTwo = document.createElement("div");
     blockTwo.id = "block-two";
@@ -373,5 +371,32 @@ export class CreateElement {
 
     container.append(blockTwo);
     document.body.append(container);
+  }
+
+  createModalWindow() {
+    const darkModal = document.createElement("div");
+    darkModal.classList.add("darkModal");
+
+    const modalWindow = document.createElement("div");
+    modalWindow.classList.add("modalWindow");
+
+    const close = document.createElement("div");
+    close.classList.add("close");
+
+    const closeImg = document.createElement("img");
+    closeImg.setAttribute("src", "assets/images/close.png");
+    closeImg.setAttribute("alt", "close");
+
+    close.appendChild(closeImg);
+
+    const modalText = document.createElement("div");
+    modalText.classList.add("modalText");
+    modalText.innerHTML = "Great!<br> You have solved the nonogram!";
+
+    modalWindow.appendChild(close);
+    modalWindow.appendChild(modalText);
+
+    document.body.appendChild(darkModal);
+    document.body.appendChild(modalWindow);
   }
 }

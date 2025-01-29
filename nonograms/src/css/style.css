@@ -1,6 +1,6 @@
 .container {
- /* border: 5px solid red; */
- padding: 0;
+  /* border: 5px solid red; */
+  padding: 0;
 }
 
 .block-one {
@@ -13,8 +13,6 @@
   display: flex;
   flex-direction: column;
 }
-
-
 
 .levels {
   padding: 0;
@@ -96,7 +94,6 @@ option {
   border: 1px solid red;
   border-top: none;
   border-bottom: 5px solid red;
-
 }
 
 .hintsTopElement {
@@ -107,7 +104,6 @@ option {
   display: flex;
   flex-direction: column;
   justify-content: end;
-  
 }
 
 .hint {
@@ -120,7 +116,6 @@ option {
   background-color: rgb(83, 0, 128);
   box-sizing: border-box;
 }
-
 
 .block-two-bottom {
   display: flex;
@@ -154,7 +149,6 @@ option {
 
 .gameFielblock {
   display: flex;
-
 }
 
 .linefield {
@@ -190,7 +184,7 @@ option {
 }
 
 .point.cross::after {
-  content: '';
+  content: "";
   background-color: red;
   min-width: 25px;
   min-height: 2px;
@@ -201,13 +195,57 @@ option {
 }
 
 .point.cross::before {
-  content: '';
+  content: "";
   background-color: red;
-  color:red;
+  color: red;
   min-width: 25px;
   min-height: 2px;
   position: absolute;
   top: 50%;
   left: 0;
   transform: rotate(-45deg) translate(-1.5px, -3px);
+}
+
+.darkModal {
+  display: none;
+  background-color: rgba(0, 0, 0, 0.3);
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+
+.modalWindow {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 250px;
+  height: 200px;
+  background-color: rgba(0, 0, 0, 0.3);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+}
+
+.close {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.close img {
+  width: 100%;
+}
+
+.modalText {
+  font-size: 24px;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  text-align: center;
 }

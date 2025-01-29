@@ -6,12 +6,8 @@ export class StartGame {
 
 	constructor(levels) {
 		this.levels = levels;
-
 		this.createBlockOne()
-		// console.log(this.levels)
-
     new CreateElement(this.levels[0][0]);
-
 	}
 
 	createBlockOne() {
