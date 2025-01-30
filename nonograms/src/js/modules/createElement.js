@@ -391,7 +391,7 @@ export class CreateElement {
 
     const modalText = document.createElement("div");
     modalText.classList.add("modalText");
-    modalText.innerHTML = "Great!<br> You have solved the nonogram!";
+    // modalText.innerHTML = "Great!<br> You have solved the nonogram!";
 
     modalWindow.appendChild(close);
     modalWindow.appendChild(modalText);

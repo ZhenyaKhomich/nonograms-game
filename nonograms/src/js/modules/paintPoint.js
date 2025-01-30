@@ -1,35 +1,43 @@
+import { CreateElement } from "./createElement.js";
+import { namePicture } from './data.js' 
 export class PaintPoint {
+  levels = document.querySelectorAll(".input-level");
+  points = document.querySelectorAll(".point");
+  select = document.querySelector("select");
+  options = document.querySelectorAll("option");
   countPixelPicture = 0;
   countRightPixel = 0;
   timerStartHas = false;
   timerStopHas = false;
   seconds = 0;
-  a = false;
-  
-  constructor() {
+  // a = false;
+
+  constructor(levels) {
+    this.levelsObj = levels;
     this.paintPointBlack();
     this.paintPointCross();
     this.showAnswer();
     this.restartGame();
+    this.saveGame();
+    this.continueGame();
   }
 
   paintPointBlack() {
     this.countPixelPicture = 0;
-    let points = document.querySelectorAll(".point");
+    this.points = document.querySelectorAll(".point");
     // let countRightPixel = this.countPixelPicture;
     // let countPixelPicture = this.countRightPixel;
-    let returnResult = this.returnResult
+    let returnResult = this.returnResult;
 
-    points.forEach((point) => {
+    this.points.forEach((point) => {
       if (point.getAttribute("num") == 1) {
         ++this.countPixelPicture;
       }
 
       point.onclick = aaa.bind(this);
-      
-      function aaa() {
 
-        if(!this.timerStartHas) {
+      function aaa() {
+        if (!this.timerStartHas) {
           this.timer();
           this.timerStartHas = true;
         }
@@ -41,9 +49,9 @@ export class PaintPoint {
           } else {
             ++this.countRightPixel;
           }
-        } else if(point.classList.value == "point cross") {
+        } else if (point.classList.value == "point cross") {
           return;
-        }else {
+        } else {
           point.classList.add("black");
           if (point.getAttribute("num") == 1) {
             ++this.countRightPixel;
@@ -52,31 +60,35 @@ export class PaintPoint {
           }
         }
         console.log(this.countRightPixel);
-        console.log( this.countPixelPicture);
-        if(this.countPixelPicture === this.countRightPixel) {
-          console.log(1233455678899)
-        }
-        returnResult(this.countPixelPicture, this.countRightPixel);
-      };
+        console.log(this.countPixelPicture);
+        // if (this.countPixelPicture === this.countRightPixel) {
+        //   console.log(1233455678899);
+        // }
+        this.returnResult(this.countPixelPicture, this.countRightPixel, this.seconds);
+      }
     });
 
     // this.countPixelPicture = countPixelPicture;
     // this.countRightPixel = countRightPixel;
   }
 
-  returnResult(col, colRight) {
-    if(col === colRight) {
-      const modalDark = document.querySelector('.darkModal');
-      const modalWindow = document.querySelector('.modalWindow');
-      const closeImg = document.querySelector('.close');
-      modalDark.style.display = 'flex';
-      modalWindow.style.display = 'flex';
+  returnResult(col, colRight, seconds, timerStopHas) {
+    if (col === colRight) {
+      const modalDark = document.querySelector(".darkModal");
+      const modalWindow = document.querySelector(".modalWindow");
+      const modalText = document.querySelector(".modalText");
+      const closeImg = document.querySelector(".close");
+      modalDark.style.display = "flex";
+      modalWindow.style.display = "flex";
+      modalText.innerHTML = `Great!! You have solved the nonogram in ${seconds} seconds!`;
+      this.timerStopHas = true;
+      console.log(this.timerStopHas)
 
       closeImg.onclick = function () {
         // darkModal.remove();
         // modalWindow.remove();
-        modalDark.style.display = 'none';
-        modalWindow.style.display = 'none';
+        modalDark.style.display = "none";
+        modalWindow.style.display = "none";
       };
     }
   }
@@ -84,89 +96,203 @@ export class PaintPoint {
   paintPointCross() {
     let points = document.querySelectorAll(".point");
     points.forEach((point) => {
-    
       point.oncontextmenu = function (event) {
         event.preventDefault();
-        if(point.classList.value == "point black") {
+        if (point.classList.value == "point black") {
           return;
         } else {
-          point.classList.toggle('cross');
+          point.classList.toggle("cross");
         }
       };
     });
   }
 
   showAnswer() {
-    const buttonAnswer = document.querySelector('.button-answer');
+    const buttonAnswer = document.querySelector(".button-answer");
     let points = document.querySelectorAll(".point");
 
     buttonAnswer.onclick = aaa.bind(this);
 
     function aaa() {
-      if(this.timerStartHas) {
+      if (this.timerStartHas) {
         this.timerStopHas = true;
         this.timerStartHas = false;
       }
       points.forEach((point) => {
-      point.classList.remove("black");
-      if (point.getAttribute("num") == 1) {
-        point.classList.add("black");
-      }
-    })
+        point.classList.remove("black");
+        if (point.getAttribute("num") == 1) {
+          point.classList.add("black");
+        }
+      });
     }
   }
 
   restartGame() {
-    const buttonRestart = document.querySelector('.button-restart');
-    let points = document.querySelectorAll(".point");
-    
+    const buttonRestart = document.querySelector(".button-restart");
+    // let points = document.querySelectorAll(".point");
+    this.points = document.querySelectorAll(".point");
+
     buttonRestart.onclick = aaa.bind(this);
-    
-    function aaa () {
-      if(this.timerStartHas) {
+
+    function aaa() {
+      if (this.timerStartHas) {
         this.timerStopHas = true;
         this.timerStartHas = false;
       }
-     
-      points.forEach((point) => {
-      point.classList.remove("black");
-      this.countRightPixel = 0;
-    })
+
+      this.points.forEach((point) => {
+        point.classList.remove("black");
+        this.countRightPixel = 0;
+      });
     }
   }
 
-  timer() {
-    const timer = document.querySelector('.timer');
-    let s = '00';
-    let m = '00';
-    
+  timer(sec = null) {
+    const timer = document.querySelector(".timer");
+
+    let s = "00";
+    let m = "00";
+
+    if (sec) {
+      m = Math.round(sec / 60);
+      s = (sec % 60) - 1;
+    }
+
     let timerId = setInterval(() => {
       s++;
-      if( s === 60) {
+      if (s === 60) {
         s = 0;
         m++;
 
-        if(m < 10) {
-          m = '0' + m;
+        if (m < 10) {
+          m = "0" + m;
         }
       }
 
-      if(s < 10) {
-        s = '0' + s;
+      if (s < 10) {
+        s = "0" + s;
       }
 
-      if(this.timerStopHas) {
+      this.timerStopHas = this.timerStopHas;
+
+      if (this.timerStopHas) {
         clearInterval(timerId);
-        this.seconds = Math.round((m * 60) + s - 1);
-        console.log(this.seconds);
-        s = '00';
-        m = '00';
+        s = "00";
+        m = "00";
         this.timerStopHas = false;
         this.timerStartHas = false;
       }
+      this.seconds = Math.round(m * 60 + s);
+      timer.innerHTML = `${m}:${s}`;
+      // console.log(timer.innerHTML);
+    }, 1000);
+  }
 
-      timer.innerHTML = `${m}:${s}`
-      console.log(timer.innerHTML);
-    },1000);
+  saveGame() {
+    const buttonSave = document.querySelector(".button-save");
+
+    buttonSave.onclick = aaa.bind(this);
+
+    function aaa() {
+      const arrPoints = [];
+
+      if (this.timerStartHas) {
+        this.timerStopHas = true;
+        this.timerStartHas = false;
+      }
+
+      this.points = document.querySelectorAll(".point");
+      this.select = document.querySelector("select");
+      this.levels = document.querySelectorAll(".input-level");
+
+      let level = null
+      Array.from(this.levels).forEach((el) => {
+        if(el.getAttribute('checked') === 'true') {
+          if (el.getAttribute('id') == "easy") {
+            level = 0;
+          } else if (el.getAttribute('id') == "norm") {
+            level = 1;
+          } else if (el.getAttribute('id') == "hard") {
+            level = 2;
+          }
+        }
+      });
+
+      const picture = this.select.selectedIndex;
+
+      this.points.forEach((point) => {
+        if (point.classList.value === "point black") {
+          arrPoints.push(1);
+        } else {
+          arrPoints.push(0);
+        }
+      });
+
+      const seconds = this.seconds;
+
+      const objDate = {
+        level: level,
+        picture: picture,
+        points: arrPoints,
+        seconds: seconds,
+      };
+
+      localStorage.setItem("lastGame", JSON.stringify(objDate));
+    }
+  }
+
+  continueGame() {
+    const buttonSave = document.querySelector(".button-continue");
+
+    buttonSave.onclick = aaa.bind(this);
+
+    async function aaa() {
+      const objData = await JSON.parse(localStorage.getItem("lastGame"));
+      console.log(objData);
+      
+      let blockTwo = document.querySelector(".block-two");
+			blockTwo.remove();
+      new CreateElement(this.levelsObj[objData.level][objData.picture]);
+
+      this.levels = document.querySelectorAll(".input-level");
+
+      this.levels.forEach((el, ind) => {
+        console.log(objData.level)
+        // console.log(level)
+        if(ind == +objData.level) {
+          el.checked = true;
+        } else {
+          el.checked = false;
+        }
+      })
+
+      this.options.forEach((el, ind) => {
+        // if (select && select.options.length > 0) {
+        //   select.selectedIndex = 0;
+        // }
+        el.innerText = namePicture[objData.level][ind];
+      })
+
+      this.select = document.querySelector("select");
+      this.select.selectedIndex = +objData.picture;
+      
+
+
+
+      this.points = document.querySelectorAll(".point");
+
+     for(let i = 0; i < objData.points.length; i++) {
+      if(objData.points[i] == 1) {
+        this.points[i].classList.add('black');
+      }
+     }
+
+     this.paintPointBlack();
+
+      if (!this.timerStartHas) {
+        this.timer(objData.seconds);
+        this.timerStartHas = true;
+      }
+    }
   }
 }

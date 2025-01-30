@@ -5,7 +5,7 @@ import { PaintPoint } from './paintPoint.js'
 export class ChoiceLevel {
   constructor(levels) {
     this.levels = levels;
-    this.paintPoint = new PaintPoint();
+    this.paintPoint = new PaintPoint(this.levels);
     this.choiceLevel();
     this.randomGame();
     
@@ -21,13 +21,20 @@ export class ChoiceLevel {
     const select = document.querySelector("select");
 
     inputLevels.forEach((el) => {
+      
       el.onclick = function () {
+        inputLevels.forEach((el) => {
+          el.removeAttribute('checked');
+      })
         if (event.target.id == "easy") {
           level = 0;
+          el.setAttribute('checked', 'true');
         } else if (event.target.id == "norm") {
           level = 1;
+          el.setAttribute('checked', 'true');
         } else if (event.target.id == "hard") {
           level = 2;
+          el.setAttribute('checked', 'true');
         }
 
         let blockTwo = document.querySelector(".block-two");
@@ -51,18 +58,28 @@ export class ChoiceLevel {
 			// console.log(select)
       let value = select.value;
 			
-      // let picture = 0;
       let picture = select.selectedIndex;
 
-      // optionsPicture.forEach((el) => {
-      //   if (el.value == value) {
-      //     picture = el.getAttribute("picture");
-      //   }
-      // });
 			let blockTwo = document.querySelector(".block-two");
 			blockTwo.remove();
+
+
+      inputLevels.forEach((el) => {
+        el.checked = 'false';
+    })
+      if (event.target.id == "easy") {
+        level = 0;
+        el.checked = 'true';
+      } else if (event.target.id == "norm") {
+        level = 1;
+        el.checked = 'true';
+      } else if (event.target.id == "hard") {
+        level = 2;
+        el.checked = 'true';
+      }
+
       new CreateElement(objectLevels[level][picture]);
-      console.log(objectLevels[level][picture])
+      // console.log(objectLevels[level][picture])
 			paintPoint.paintPointBlack();
       paintPoint.paintPointCross();
       paintPoint.showAnswer();
