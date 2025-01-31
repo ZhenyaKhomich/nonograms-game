@@ -5,6 +5,7 @@ import { PaintPoint } from './paintPoint.js'
 export class ChoiceLevel {
   constructor(levels) {
     this.levels = levels;
+    this.namаLevel;
     this.paintPoint = new PaintPoint(this.levels);
     this.choiceLevel();
     this.randomGame();

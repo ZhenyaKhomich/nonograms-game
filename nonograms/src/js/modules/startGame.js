@@ -68,36 +68,35 @@ export class StartGame {
 
     details.append(summary);
 
-    for(let i = 0; i < 5; i++) {
+    for(let i = 0; i <= 5; i++) {
       const scoreLine = document.createElement("div");
       scoreLine.classList.add("scoreLine");
   
       const scoreLineNumber = document.createElement("div");
       scoreLineNumber.classList.add("scoreLineNumber");
-      scoreLineNumber.innerHTML = '1'
+      scoreLineNumber.innerHTML = i;
   
       const scoreLineName = document.createElement("div");
-      scoreLineName.classList.add("scoreLineName");
-      scoreLineName.innerHTML = '2'
+      scoreLineName.classList.add("scoreLineTimer");
+      scoreLineName.innerHTML = '00:00'
   
       const scoreLineLevel = document.createElement("div");
       scoreLineLevel.classList.add("scoreLineLevel");
-      scoreLineLevel.innerHTML = '3'
+      scoreLineLevel.innerHTML = '-//-'
   
       const scoreLineTimer = document.createElement("div");
-      scoreLineTimer.classList.add("scoreLineTimer");
-      scoreLineTimer.innerHTML = '4'
+      scoreLineTimer.classList.add("scoreLinePicture");
+      scoreLineTimer.innerHTML = '-//-'
 
       if(i === 0) {
         scoreLineNumber.innerHTML = 'Num';
-        scoreLineName.innerHTML = 'Picture';
+        scoreLineName.innerHTML = 'Time';
         scoreLineLevel.innerHTML = 'Level';
-        scoreLineTimer.innerHTML = 'Time'
+        scoreLineTimer.innerHTML = 'Picture'
       }
 
       scoreLine.append(scoreLineNumber, scoreLineName, scoreLineLevel, scoreLineTimer);
       details.append(scoreLine);
-
     }
 
 

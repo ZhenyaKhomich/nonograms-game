@@ -56,8 +56,28 @@ option {
 
 .scoreLine {
   display: flex;
+  text-align: center;
   gap: 5px;
+  padding: 2px;
 }
+
+.scoreLineNumber {
+width: 20%;
+}
+
+.scoreLineTimer {
+  width: 25%;
+}
+
+.scoreLineLevel {
+  width: 25%;
+}
+
+.scoreLinePicture {
+  width: 25%;
+  padding-right: 5px;
+}
+
 
 .block-one-right {
   display: flex;

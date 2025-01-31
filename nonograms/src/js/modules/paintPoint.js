@@ -1,5 +1,5 @@
 import { CreateElement } from "./createElement.js";
-import { namePicture } from './data.js' 
+import { namePicture } from "./data.js";
 export class PaintPoint {
   levels = document.querySelectorAll(".input-level");
   points = document.querySelectorAll(".point");
@@ -9,17 +9,34 @@ export class PaintPoint {
   countRightPixel = 0;
   timerStartHas = false;
   timerStopHas = false;
+  level = "easy";
   seconds = 0;
+  results = [
+    ["-//-", "-//-", "-//-"],
+    ["-//-", "-//-", "-//-"],
+    ["-//-", "-//-", "-//-"],
+    ["-//-", "-//-", "-//-"],
+    ["-//-", "-//-", "-//-"],
+  ];
   // a = false;
 
-  constructor(levels) {
+  constructor(levels, nameLevel) {
     this.levelsObj = levels;
+
+    this.getResultsLocalStorage();
     this.paintPointBlack();
     this.paintPointCross();
     this.showAnswer();
     this.restartGame();
     this.saveGame();
     this.continueGame();
+    this.showResultsTable();
+  }
+
+  getResultsLocalStorage() {
+    if (localStorage.getItem("results")) {
+      this.results = JSON.parse(localStorage.getItem("results"));
+    }
   }
 
   paintPointBlack() {
@@ -64,7 +81,11 @@ export class PaintPoint {
         // if (this.countPixelPicture === this.countRightPixel) {
         //   console.log(1233455678899);
         // }
-        this.returnResult(this.countPixelPicture, this.countRightPixel, this.seconds);
+        this.returnResult(
+          this.countPixelPicture,
+          this.countRightPixel,
+          this.seconds
+        );
       }
     });
 
@@ -74,6 +95,28 @@ export class PaintPoint {
 
   returnResult(col, colRight, seconds, timerStopHas) {
     if (col === colRight) {
+      const result = [];
+
+      let level = null;
+      let picture = this.select.value;
+
+      this.levels = document.querySelectorAll(".input-level");
+
+      Array.from(this.levels).forEach((el) => {
+        if (el.getAttribute("checked") === "true") {
+          level = el.getAttribute("id");
+        }
+      });
+
+      this.results.pop();
+
+      result.push(this.seconds);
+      result.push(level);
+      result.push(picture);
+      this.results.unshift(result);
+
+      localStorage.setItem("results", JSON.stringify(this.results));
+
       const modalDark = document.querySelector(".darkModal");
       const modalWindow = document.querySelector(".modalWindow");
       const modalText = document.querySelector(".modalText");
@@ -82,7 +125,8 @@ export class PaintPoint {
       modalWindow.style.display = "flex";
       modalText.innerHTML = `Great!! You have solved the nonogram in ${seconds} seconds!`;
       this.timerStopHas = true;
-      console.log(this.timerStopHas)
+      console.log(this.timerStopHas);
+      this.showResultsTable();
 
       closeImg.onclick = function () {
         // darkModal.remove();
@@ -205,15 +249,18 @@ export class PaintPoint {
       this.select = document.querySelector("select");
       this.levels = document.querySelectorAll(".input-level");
 
-      let level = null
+      let level = null;
       Array.from(this.levels).forEach((el) => {
-        if(el.getAttribute('checked') === 'true') {
-          if (el.getAttribute('id') == "easy") {
+        if (el.getAttribute("checked") === "true") {
+          if (el.getAttribute("id") == "easy") {
             level = 0;
-          } else if (el.getAttribute('id') == "norm") {
+            // this.level = el.getAttribute('id');
+          } else if (el.getAttribute("id") == "norm") {
             level = 1;
-          } else if (el.getAttribute('id') == "hard") {
+            // this.level = el.getAttribute('id');
+          } else if (el.getAttribute("id") == "hard") {
             level = 2;
+            // this.level = el.getAttribute('id');
           }
         }
       });
@@ -249,50 +296,86 @@ export class PaintPoint {
     async function aaa() {
       const objData = await JSON.parse(localStorage.getItem("lastGame"));
       console.log(objData);
-      
+
       let blockTwo = document.querySelector(".block-two");
-			blockTwo.remove();
+      blockTwo.remove();
       new CreateElement(this.levelsObj[objData.level][objData.picture]);
 
       this.levels = document.querySelectorAll(".input-level");
 
       this.levels.forEach((el, ind) => {
-        console.log(objData.level)
+        console.log(objData.level);
         // console.log(level)
-        if(ind == +objData.level) {
+        if (ind == +objData.level) {
           el.checked = true;
         } else {
           el.checked = false;
         }
-      })
+      });
 
       this.options.forEach((el, ind) => {
         // if (select && select.options.length > 0) {
         //   select.selectedIndex = 0;
         // }
         el.innerText = namePicture[objData.level][ind];
-      })
+      });
 
       this.select = document.querySelector("select");
       this.select.selectedIndex = +objData.picture;
-      
-
-
 
       this.points = document.querySelectorAll(".point");
 
-     for(let i = 0; i < objData.points.length; i++) {
-      if(objData.points[i] == 1) {
-        this.points[i].classList.add('black');
+      for (let i = 0; i < objData.points.length; i++) {
+        if (objData.points[i] == 1) {
+          this.points[i].classList.add("black");
+        }
       }
-     }
 
-     this.paintPointBlack();
+      this.paintPointBlack();
 
       if (!this.timerStartHas) {
         this.timer(objData.seconds);
         this.timerStartHas = true;
       }
     }
+  }
+
+  showResultsTable() {
+    const lines = document.querySelectorAll(".scoreLine");
+    const results = this.results;
+
+    results.sort((a, b) => a[0] - b[0]);
+
+    lines.forEach((line, ind) => {
+      if (ind === 0) {
+      } else {
+        let m;
+        let s;
+
+        if (results[ind - 1][0] === "-//-") {
+          m = "00";
+          s = "00";
+        } else {
+          m = Math.round(results[ind - 1][0] / 60);
+          s = (results[ind - 1][0] % 60);
+
+          if (m < 10) {
+            m = "0" + m;
+          }
+
+          if (s < 10) {
+            s = "0" + s;
+            if (s === "0-1") {
+              s = "00";
+            }
+          }
+        }
+
+        line.innerHTML = `<div class="scoreLineNumber">${ind}</div>
+        <div class="scoreLineTimer">${m}:${s}</div>
+        <div class="scoreLineLevel">${results[ind - 1][1]}</div>
+        <div class="scoreLinePicture">${results[ind - 1][2]}</div>`;
+      }
+    });
   }
 }
