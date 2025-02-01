@@ -43,7 +43,6 @@ export class PaintPoint {
 
   getTimerStopHasClickLevel() {
     this.timerStopHasclickLevel = true;
-    console.log(this.timerStopHasclickLevel)
   };
 
   getResultsLocalStorage() {
@@ -51,6 +50,10 @@ export class PaintPoint {
       this.results = JSON.parse(localStorage.getItem("results"));
     }
   }
+
+  changecountRightPixel() {
+    this.countRightPixel = 0;
+  };
 
   paintPointBlack() {
     this.countPixelPicture = 0;

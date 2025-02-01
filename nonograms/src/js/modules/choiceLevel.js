@@ -22,6 +22,7 @@ export class ChoiceLevel {
     inputLevels.forEach((el) => {
       el.onclick = function () {
       paintPoint.getTimerStopHasClickLevel();
+      paintPoint.changecountRightPixel();
 
         inputLevels.forEach((el) => {
           el.removeAttribute('checked');
@@ -56,6 +57,7 @@ export class ChoiceLevel {
 
     select.onchange = function () {
       paintPoint.getTimerStopHasClickLevel();
+      paintPoint.changecountRightPixel();
       let value = select.value;
       let picture = select.selectedIndex;
 			let blockTwo = document.querySelector(".block-two");
