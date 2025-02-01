@@ -628,6 +628,10 @@ option {
     height: 70px;
     width: 100%;
   }
+
+  .summary {
+    padding-left: 2px;
+  }
   
   .gameField {
     width: 70px;
