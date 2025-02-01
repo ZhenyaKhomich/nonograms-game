@@ -39,7 +39,6 @@ export class CreateElement {
 
         const point = document.createElement("div");
         point.classList.add("point");
-        // point.innerHTML = levels[i][t];
         point.setAttribute("num", levels[i][t]);
         gameFields[this.gameFieldCount].append(point);
       }
@@ -60,7 +59,6 @@ export class CreateElement {
 
     for (let i = 0; i < gameFields.length; i++) {
       for (let t = 0; t < gameFields[i].children.length; t++) {
-        // let value = gameFields[i].children[t].innerText;
         let value = gameFields[i].children[t].getAttribute("num");
 
         if (linefield.length <= i) {
@@ -84,22 +82,6 @@ export class CreateElement {
     const hintsLeftString = document.querySelectorAll(".hintsLeftString");
 
     this.addHints(hintsLeftString, this.hintsLeft);
-
-    // for (let i = 0; i < hintsLeftString.length; i++) {
-    //   if (this.hintsLeft[`line${i}`].length === 0) {
-    //     const hint = document.createElement("div");
-    //     hint.classList.add("hint");
-    //     hint.textContent = "";
-    //     hintsLeftString[i].append(hint);
-    //   } else {
-    //     for (let k = 0; k < this.hintsLeft[`line${i}`].length; k++) {
-    //       const hint = document.createElement("div");
-    //       hint.classList.add("hint");
-    //       hint.textContent = this.hintsLeft[`line${i}`][k];
-    //       hintsLeftString[i].append(hint);
-    //     }
-    //   }
-    // }
   }
 
   createHintsTop() {
@@ -162,22 +144,6 @@ export class CreateElement {
     const hintsTopCol = document.querySelectorAll(".hintsTopCol");
 
     this.addHints(hintsTopCol, this.hintsTop);
-
-    // for (let i = 0; i < hintsTopCol.length; i++) {
-    //   if (this.hintsTop[`line${i}`].length === 0) {
-    //     const hint = document.createElement("div");
-    //     hint.classList.add("hint");
-    //     hint.textContent = "";
-    //     hintsTopCol[i].append(hint);
-    //   } else {
-    //     for (let k = 0; k < this.hintsTop[`line${i}`].length; k++) {
-    //       const hint = document.createElement("div");
-    //       hint.classList.add("hint");
-    //       hint.textContent = this.hintsTop[`line${i}`][k];
-    //       hintsTopCol[i].append(hint);
-    //     }
-    //   }
-    // }
   }
 
   sortEmptyValues(arr) {
@@ -222,74 +188,6 @@ export class CreateElement {
   }
 
   createBlocks() {
-    // const container = document.createElement("div");
-    // container.classList.add("container");
-
-    // const blockOne = document.createElement("div");
-    // blockOne.classList.add("block-one");
-
-    // const blockOneLeft = document.createElement("div");
-    // blockOneLeft.classList.add("block-one-left");
-
-    // const levels = document.createElement("div");
-    // levels.classList.add("levels");
-    // ["easy", "norm", "hard"].forEach((level) => {
-    //   const input = document.createElement("input");
-    //   input.type = "radio";
-    //   input.id = level;
-    //   input.name = "level";
-    //   input.classList.add('input-level');
-    //   if(level === 'easy') {
-    //     input.setAttribute('checked', 'true');
-    //   }
-
-    //   const label = document.createElement("label");
-    //   label.setAttribute("for", level);
-    //   label.textContent = level.charAt(0).toUpperCase() + level.slice(1);
-
-    //   levels.append(input, label);
-    // });
-
-    // const shablons = document.createElement("div");
-    // shablons.classList.add("shablons");
-    // const select = document.createElement("select");
-    // select.name = "shablon";
-    // ["Жираф", "Крокодил", "Часы", "Лук", "Стрела"].forEach((item) => {
-    //   const option = document.createElement("option");
-    //   option.value = item;
-    //   option.textContent = item;
-    //   select.append(option);
-    // });
-
-    // shablons.append(select);
-
-    // const timer = document.createElement("div");
-    // timer.classList.add("timer");
-    // timer.textContent = "XX:XX";
-
-    // blockOneLeft.append(levels, shablons, timer);
-    // blockOne.append(blockOneLeft);
-
-    // const blockOneRight = document.createElement("div");
-    // blockOneRight.classList.add("block-one-right");
-
-    // const buttonRestart = document.createElement("button");
-    // buttonRestart.classList.add("button");
-    // buttonRestart.classList.add("button-restart");
-    // buttonRestart.innerText = 'Restart';
-
-    // const buttonSave = document.createElement("button");
-    // buttonSave.classList.add("button");
-    // buttonSave.classList.add("button-save");
-    // buttonSave.innerText = 'Save game';
-
-    // const buttonContinue = document.createElement("button");
-    // buttonContinue.classList.add("button");
-    // buttonContinue.classList.add("button-continue");
-    // buttonContinue.innerText = 'Continue game';
-
-    // blockOneRight.append(buttonRestart, buttonSave, buttonContinue);
-    // blockOne.append(blockOneRight);
 
     const container = document.querySelector(".container");
 
@@ -306,7 +204,48 @@ export class CreateElement {
     const emptyDiv = document.createElement("div");
     emptyDiv.classList.add("empty");
 
-    // HintsTopBlocks
+    const details = document.createElement("details");
+    details.classList.add("details");
+
+    const summary = document.createElement("summary");
+    summary.classList.add("summary");
+    summary.innerText = 'Score';
+
+    details.append(summary);
+
+    for(let i = 0; i <= 5; i++) {
+      const scoreLine = document.createElement("div");
+      scoreLine.classList.add("scoreLine");
+  
+      const scoreLineNumber = document.createElement("div");
+      scoreLineNumber.classList.add("scoreLineNumber");
+      scoreLineNumber.innerHTML = i;
+  
+      const scoreLineName = document.createElement("div");
+      scoreLineName.classList.add("scoreLineTimer");
+      scoreLineName.innerHTML = '00:00'
+  
+      const scoreLineLevel = document.createElement("div");
+      scoreLineLevel.classList.add("scoreLineLevel");
+      scoreLineLevel.innerHTML = '-//-'
+  
+      const scoreLineTimer = document.createElement("div");
+      scoreLineTimer.classList.add("scoreLinePicture");
+      scoreLineTimer.innerHTML = '-//-'
+
+      if(i === 0) {
+        scoreLineNumber.innerHTML = 'Num';
+        scoreLineName.innerHTML = 'Time';
+        scoreLineLevel.innerHTML = 'Level';
+        scoreLineTimer.innerHTML = 'Picture'
+      }
+
+      scoreLine.append(scoreLineNumber, scoreLineName, scoreLineLevel, scoreLineTimer);
+      details.append(scoreLine);
+    }
+
+    emptyDiv.append(details)
+
     for (let i = 0; i < this.linesElement; i++) {
       const hintsTopBlock = document.createElement("div");
       hintsTopBlock.classList.add("hintsTopBlock");
@@ -330,7 +269,6 @@ export class CreateElement {
     const blockTwoBottom = document.createElement("div");
     blockTwoBottom.classList.add("block-two-bottom");
 
-    // HintsLeftBlock
     const hintsLeftBlock = document.createElement("div");
     hintsLeftBlock.classList.add("hintsLeftBlock");
 
@@ -347,7 +285,6 @@ export class CreateElement {
       hintsLeftBlock.append(hintsLeftElement);
     }
 
-    // GameFieldBlock
     const gameFieldBlock = document.createElement("div");
     gameFieldBlock.classList.add("gameFieldBlock");
 
@@ -391,12 +328,16 @@ export class CreateElement {
 
     const modalText = document.createElement("div");
     modalText.classList.add("modalText");
-    // modalText.innerHTML = "Great!<br> You have solved the nonogram!";
 
     modalWindow.appendChild(close);
     modalWindow.appendChild(modalText);
 
     document.body.appendChild(darkModal);
     document.body.appendChild(modalWindow);
+
+    const audio = document.createElement("audio");
+    audio.setAttribute("src", "assets/audio/but.mp3");
+
+    document.body.appendChild(audio);
   }
 }

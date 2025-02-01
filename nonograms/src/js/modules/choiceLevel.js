@@ -9,8 +9,6 @@ export class ChoiceLevel {
     this.paintPoint = new PaintPoint(this.levels);
     this.choiceLevel();
     this.randomGame();
-    
-    // this.paintPointBlack();
   }
 
   choiceLevel() {
@@ -22,8 +20,9 @@ export class ChoiceLevel {
     const select = document.querySelector("select");
 
     inputLevels.forEach((el) => {
-      
       el.onclick = function () {
+      paintPoint.getTimerStopHasClickLevel();
+
         inputLevels.forEach((el) => {
           el.removeAttribute('checked');
       })
@@ -56,31 +55,12 @@ export class ChoiceLevel {
     });
 
     select.onchange = function () {
-			// console.log(select)
+      paintPoint.getTimerStopHasClickLevel();
       let value = select.value;
-			
       let picture = select.selectedIndex;
-
 			let blockTwo = document.querySelector(".block-two");
 			blockTwo.remove();
-
-
-      inputLevels.forEach((el) => {
-        el.checked = 'false';
-    })
-      if (event.target.id == "easy") {
-        level = 0;
-        el.checked = 'true';
-      } else if (event.target.id == "norm") {
-        level = 1;
-        el.checked = 'true';
-      } else if (event.target.id == "hard") {
-        level = 2;
-        el.checked = 'true';
-      }
-
       new CreateElement(objectLevels[level][picture]);
-      // console.log(objectLevels[level][picture])
 			paintPoint.paintPointBlack();
       paintPoint.paintPointCross();
       paintPoint.showAnswer();
@@ -98,6 +78,7 @@ export class ChoiceLevel {
     let objectLevels = this.levels;
 
     buttonRandom.onclick = function() {
+      paintPoint.gettimerStopHas();
       let blockTwo = document.querySelector(".block-two");
       blockTwo.remove();
     const level = Math.floor(Math.random() * 3);
@@ -116,25 +97,15 @@ export class ChoiceLevel {
       el.innerText = namePicture[level][ind];
     })
 
-  
-
     select.selectedIndex = picture;
 
-    
-
-// console.log(picture)
-// console.log(level)
-// console.log(options.length)
     new CreateElement(objectLevels[level][picture]);
     paintPoint.paintPointBlack();
     paintPoint.paintPointCross();
     paintPoint.showAnswer();
     paintPoint.restartGame();
     }
-    
   }
-
-	
 }
 
 

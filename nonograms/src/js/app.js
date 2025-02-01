@@ -1,8 +1,6 @@
 import { StartGame } from "./modules/startGame.js";
 import { levels } from './modules/data.js'
 import { ChoiceLevel } from "./modules/choiceLevel.js";
-// import { ChoiceLevel} from './modules/choiceLevel.js'
-
 class App {
   levels = null;
   
@@ -11,7 +9,6 @@ class App {
     new StartGame(levels);
     new ChoiceLevel(levels);
   }
-
 }
 
 (new App(levels));

@@ -5,8 +5,10 @@ export class PaintPoint {
   points = document.querySelectorAll(".point");
   select = document.querySelector("select");
   options = document.querySelectorAll("option");
+  audio = document.querySelector("audio");
   countPixelPicture = 0;
   countRightPixel = 0;
+  timerStopHasclickLevel = false;
   timerStartHas = false;
   timerStopHas = false;
   level = "easy";
@@ -18,7 +20,6 @@ export class PaintPoint {
     ["-//-", "-//-", "-//-"],
     ["-//-", "-//-", "-//-"],
   ];
-  // a = false;
 
   constructor(levels, nameLevel) {
     this.levelsObj = levels;
@@ -33,6 +34,18 @@ export class PaintPoint {
     this.showResultsTable();
   }
 
+  gettimerStopHas() {
+    this.timerStopHas = true;
+    setTimeout(function() {
+      this.timerStopHas = false;
+    },1);
+  }
+
+  getTimerStopHasClickLevel() {
+    this.timerStopHasclickLevel = true;
+    console.log(this.timerStopHasclickLevel)
+  };
+
   getResultsLocalStorage() {
     if (localStorage.getItem("results")) {
       this.results = JSON.parse(localStorage.getItem("results"));
@@ -42,8 +55,6 @@ export class PaintPoint {
   paintPointBlack() {
     this.countPixelPicture = 0;
     this.points = document.querySelectorAll(".point");
-    // let countRightPixel = this.countPixelPicture;
-    // let countPixelPicture = this.countRightPixel;
     let returnResult = this.returnResult;
 
     this.points.forEach((point) => {
@@ -54,6 +65,7 @@ export class PaintPoint {
       point.onclick = aaa.bind(this);
 
       function aaa() {
+        this.audio.play();
         if (!this.timerStartHas) {
           this.timer();
           this.timerStartHas = true;
@@ -78,9 +90,6 @@ export class PaintPoint {
         }
         console.log(this.countRightPixel);
         console.log(this.countPixelPicture);
-        // if (this.countPixelPicture === this.countRightPixel) {
-        //   console.log(1233455678899);
-        // }
         this.returnResult(
           this.countPixelPicture,
           this.countRightPixel,
@@ -88,9 +97,6 @@ export class PaintPoint {
         );
       }
     });
-
-    // this.countPixelPicture = countPixelPicture;
-    // this.countRightPixel = countRightPixel;
   }
 
   returnResult(col, colRight, seconds, timerStopHas) {
@@ -125,12 +131,9 @@ export class PaintPoint {
       modalWindow.style.display = "flex";
       modalText.innerHTML = `Great!! You have solved the nonogram in ${seconds} seconds!`;
       this.timerStopHas = true;
-      console.log(this.timerStopHas);
       this.showResultsTable();
 
       closeImg.onclick = function () {
-        // darkModal.remove();
-        // modalWindow.remove();
         modalDark.style.display = "none";
         modalWindow.style.display = "none";
       };
@@ -139,9 +142,11 @@ export class PaintPoint {
 
   paintPointCross() {
     let points = document.querySelectorAll(".point");
+    let audio = this.audio;
     points.forEach((point) => {
       point.oncontextmenu = function (event) {
         event.preventDefault();
+        audio.play();
         if (point.classList.value == "point black") {
           return;
         } else {
@@ -173,7 +178,6 @@ export class PaintPoint {
 
   restartGame() {
     const buttonRestart = document.querySelector(".button-restart");
-    // let points = document.querySelectorAll(".point");
     this.points = document.querySelectorAll(".point");
 
     buttonRestart.onclick = aaa.bind(this);
@@ -217,7 +221,7 @@ export class PaintPoint {
         s = "0" + s;
       }
 
-      this.timerStopHas = this.timerStopHas;
+        this.timerStopHas = this.timerStopHas;
 
       if (this.timerStopHas) {
         clearInterval(timerId);
@@ -226,9 +230,19 @@ export class PaintPoint {
         this.timerStopHas = false;
         this.timerStartHas = false;
       }
+
+      if (this.timerStopHasclickLevel) {
+        console.log(this.timerStopHasclickLevel)
+        clearInterval(timerId);
+        s = "00";
+        m = "00";
+        this.timerStopHasclickLevel = false;
+        this.timerStartHas = false;
+        this.paintPointBlack();
+      }
+
       this.seconds = Math.round(m * 60 + s);
       timer.innerHTML = `${m}:${s}`;
-      // console.log(timer.innerHTML);
     }, 1000);
   }
 
@@ -254,13 +268,10 @@ export class PaintPoint {
         if (el.getAttribute("checked") === "true") {
           if (el.getAttribute("id") == "easy") {
             level = 0;
-            // this.level = el.getAttribute('id');
           } else if (el.getAttribute("id") == "norm") {
             level = 1;
-            // this.level = el.getAttribute('id');
           } else if (el.getAttribute("id") == "hard") {
             level = 2;
-            // this.level = el.getAttribute('id');
           }
         }
       });
@@ -282,6 +293,7 @@ export class PaintPoint {
         picture: picture,
         points: arrPoints,
         seconds: seconds,
+        count: this.countRightPixel,
       };
 
       localStorage.setItem("lastGame", JSON.stringify(objDate));
@@ -296,6 +308,8 @@ export class PaintPoint {
     async function aaa() {
       const objData = await JSON.parse(localStorage.getItem("lastGame"));
       console.log(objData);
+      this.timerStopHasclickLevel = false;
+      this.countRightPixel = objData.count;
 
       let blockTwo = document.querySelector(".block-two");
       blockTwo.remove();
@@ -305,7 +319,6 @@ export class PaintPoint {
 
       this.levels.forEach((el, ind) => {
         console.log(objData.level);
-        // console.log(level)
         if (ind == +objData.level) {
           el.checked = true;
         } else {
@@ -314,9 +327,6 @@ export class PaintPoint {
       });
 
       this.options.forEach((el, ind) => {
-        // if (select && select.options.length > 0) {
-        //   select.selectedIndex = 0;
-        // }
         el.innerText = namePicture[objData.level][ind];
       });
 
@@ -341,6 +351,7 @@ export class PaintPoint {
   }
 
   showResultsTable() {
+    this.getResultsLocalStorage();
     const lines = document.querySelectorAll(".scoreLine");
     const results = this.results;
 

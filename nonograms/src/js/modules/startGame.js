@@ -1,6 +1,4 @@
 import { CreateElement } from "./createElement.js";
-
-
 export class StartGame {
 	levels = null;
 
@@ -53,57 +51,15 @@ export class StartGame {
       select.append(option);
     });
 
-    shablons.append(select);
+    
 
     const timer = document.createElement("div");
     timer.classList.add("timer");
-    timer.textContent = "XX:XX";
+    timer.textContent = "00:00";
 
-    const details = document.createElement("details");
-    details.classList.add("details");
-
-    const summary = document.createElement("summary");
-    summary.classList.add("summary");
-    summary.innerText = 'Score';
-
-    details.append(summary);
-
-    for(let i = 0; i <= 5; i++) {
-      const scoreLine = document.createElement("div");
-      scoreLine.classList.add("scoreLine");
-  
-      const scoreLineNumber = document.createElement("div");
-      scoreLineNumber.classList.add("scoreLineNumber");
-      scoreLineNumber.innerHTML = i;
-  
-      const scoreLineName = document.createElement("div");
-      scoreLineName.classList.add("scoreLineTimer");
-      scoreLineName.innerHTML = '00:00'
-  
-      const scoreLineLevel = document.createElement("div");
-      scoreLineLevel.classList.add("scoreLineLevel");
-      scoreLineLevel.innerHTML = '-//-'
-  
-      const scoreLineTimer = document.createElement("div");
-      scoreLineTimer.classList.add("scoreLinePicture");
-      scoreLineTimer.innerHTML = '-//-'
-
-      if(i === 0) {
-        scoreLineNumber.innerHTML = 'Num';
-        scoreLineName.innerHTML = 'Time';
-        scoreLineLevel.innerHTML = 'Level';
-        scoreLineTimer.innerHTML = 'Picture'
-      }
-
-      scoreLine.append(scoreLineNumber, scoreLineName, scoreLineLevel, scoreLineTimer);
-      details.append(scoreLine);
-    }
-
-
-
-
+    shablons.append(select, timer);
     
-    blockOneLeft.append(levels, shablons, timer, details);
+    blockOneLeft.append(levels, shablons);
     blockOne.append(blockOneLeft);
 
     const blockOneRight = document.createElement("div");
@@ -112,7 +68,7 @@ export class StartGame {
     const buttonRestart = document.createElement("button");
     buttonRestart.classList.add("button");
     buttonRestart.classList.add("button-restart");
-    buttonRestart.innerText = 'Restart';
+    buttonRestart.innerText = 'Reset game';
 
     const buttonSave = document.createElement("button");
     buttonSave.classList.add("button");
@@ -127,7 +83,7 @@ export class StartGame {
     const buttonAnswer = document.createElement("button");
     buttonAnswer.classList.add("button");
     buttonAnswer.classList.add("button-answer");
-    buttonAnswer.innerText = 'Answer game';
+    buttonAnswer.innerText = 'Show picture';
 
     const buttonRandom = document.createElement("button");
     buttonRandom.classList.add("button");
