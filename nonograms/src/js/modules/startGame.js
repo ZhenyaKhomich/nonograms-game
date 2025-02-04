@@ -99,7 +99,7 @@ export class StartGame {
     const buttonSoundImg = document.createElement("img");
     buttonSoundImg.classList.add("button");
     buttonSoundImg.classList.add("button-sound-img");
-    buttonSoundImg.setAttribute('src', '../../assets/images/sound.png');
+    buttonSoundImg.setAttribute('src', './assets/images/sound.png');
 
     blockOneRight.append(buttonRestart, buttonSave, buttonContinue, buttonAnswer, buttonRandom);
 
