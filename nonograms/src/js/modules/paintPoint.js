@@ -4,6 +4,7 @@ export class PaintPoint {
   levels = document.querySelectorAll(".input-level");
   points = document.querySelectorAll(".point");
   soundButton = document.querySelector(".button-sound-img");
+  lightBtn = document.querySelector(".light");
   select = document.querySelector("select");
   options = document.querySelectorAll("option");
   audio = document.querySelector("audio");
@@ -35,6 +36,7 @@ export class PaintPoint {
     this.continueGame();
     this.showResultsTable();
     this.stopSound();
+    this.lightFild();
   }
 
   gettimerStopHas() {
@@ -417,6 +419,20 @@ export class PaintPoint {
         this.soundButton.classList.remove("inactive");
         this.sound = true;
         this.paintPointCross();
+      }
+    }
+  }
+
+  lightFild() {
+    this.lightBtn.onclick = aaa.bind(this);
+
+    function aaa() {
+      if (this.lightBtn.classList == "button light") {
+        this.lightBtn.classList.add("inactive");
+        document.querySelector('.container').classList.add("dark");
+      } else {
+        this.lightBtn.classList.remove("inactive");
+        document.querySelector('.container').classList.remove("dark");
       }
     }
   }

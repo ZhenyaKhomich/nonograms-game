@@ -60,8 +60,13 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  box-shadow: 10px 10px 100px green, inset 1px 1px 10px rgb(147, 152, 147);;
+  box-shadow: 10px 10px 100px green, inset 1px 1px 10px rgb(147, 152, 147);
   border-radius: 10px;
+}
+
+.container.dark {
+  background-image: url("../../assets/images/fone.jpg");
+  box-shadow: inset 10px 10px 1000px rgb(10, 10, 10)
 }
 
 .block-one {
@@ -209,6 +214,12 @@ option {
   border-bottom-right-radius: 10px;
 }
 
+.smallBTN {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .button-sound-img {
   width: 15px;
   height: 15px;
@@ -217,6 +228,15 @@ option {
 
 .button-sound-img.inactive {
   background: radial-gradient(circle farthest-side at center center, #ffffff 0%, #f44b0d 95%);
+}
+
+.light {
+  width: 15px;
+  height: 15px;
+}
+
+.light.inactive {
+  background: radial-gradient(circle farthest-side at center center, #ffffff 0%, #3c3938 95%);
 }
 
 .block-two {
