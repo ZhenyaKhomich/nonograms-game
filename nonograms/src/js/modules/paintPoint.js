@@ -3,9 +3,11 @@ import { namePicture } from "./data.js";
 export class PaintPoint {
   levels = document.querySelectorAll(".input-level");
   points = document.querySelectorAll(".point");
+  soundButton = document.querySelector(".button-sound-img");
   select = document.querySelector("select");
   options = document.querySelectorAll("option");
   audio = document.querySelector("audio");
+  sound = true;
   countPixelPicture = 0;
   countRightPixel = 0;
   timerStopHasclickLevel = false;
@@ -32,18 +34,19 @@ export class PaintPoint {
     this.saveGame();
     this.continueGame();
     this.showResultsTable();
+    this.stopSound();
   }
 
   gettimerStopHas() {
     this.timerStopHas = true;
-    setTimeout(function() {
+    setTimeout(function () {
       this.timerStopHas = false;
-    },1);
+    }, 1);
   }
 
   getTimerStopHasClickLevel() {
     this.timerStopHasclickLevel = true;
-  };
+  }
 
   getResultsLocalStorage() {
     if (localStorage.getItem("results")) {
@@ -53,7 +56,7 @@ export class PaintPoint {
 
   changecountRightPixel() {
     this.countRightPixel = 0;
-  };
+  }
 
   paintPointBlack() {
     this.countPixelPicture = 0;
@@ -68,7 +71,10 @@ export class PaintPoint {
       point.onclick = aaa.bind(this);
 
       function aaa() {
-        this.audio.play();
+        if (this.sound) {
+          this.audio.play();
+        }
+
         if (!this.timerStartHas) {
           this.timer();
           this.timerStartHas = true;
@@ -146,10 +152,16 @@ export class PaintPoint {
   paintPointCross() {
     let points = document.querySelectorAll(".point");
     let audio = this.audio;
+    let sound = this.sound;
+    if (sound) {
+      audio.play();
+    }
     points.forEach((point) => {
       point.oncontextmenu = function (event) {
         event.preventDefault();
-        audio.play();
+        if (sound) {
+          audio.play();
+        }
         if (point.classList.value == "point black") {
           return;
         } else {
@@ -224,7 +236,7 @@ export class PaintPoint {
         s = "0" + s;
       }
 
-        this.timerStopHas = this.timerStopHas;
+      this.timerStopHas = this.timerStopHas;
 
       if (this.timerStopHas) {
         clearInterval(timerId);
@@ -235,7 +247,7 @@ export class PaintPoint {
       }
 
       if (this.timerStopHasclickLevel) {
-        console.log(this.timerStopHasclickLevel)
+        console.log(this.timerStopHasclickLevel);
         clearInterval(timerId);
         s = "00";
         m = "00";
@@ -371,7 +383,7 @@ export class PaintPoint {
           s = "00";
         } else {
           m = Math.round(results[ind - 1][0] / 60);
-          s = (results[ind - 1][0] % 60);
+          s = results[ind - 1][0] % 60;
 
           if (m < 10) {
             m = "0" + m;
@@ -391,5 +403,21 @@ export class PaintPoint {
         <div class="scoreLinePicture">${results[ind - 1][2]}</div>`;
       }
     });
+  }
+
+  stopSound() {
+    this.soundButton.onclick = aaa.bind(this);
+
+    function aaa() {
+      if (this.soundButton.classList == "button button-sound-img") {
+        this.soundButton.classList.add("inactive");
+        this.sound = false;
+        this.paintPointCross();
+      } else {
+        this.soundButton.classList.remove("inactive");
+        this.sound = true;
+        this.paintPointCross();
+      }
+    }
   }
 }

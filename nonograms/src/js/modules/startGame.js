@@ -90,8 +90,22 @@ export class StartGame {
     buttonRandom.classList.add("button-random");
     buttonRandom.innerText = 'Random game';
 
+
+    // const buttonSound = document.createElement("button");
+    // buttonSound.classList.add("button");
+    // buttonSound.classList.add("button-sound");
+    // buttonSound.setAttribute('src', '../../assets/images/sound.png');
+
+    const buttonSoundImg = document.createElement("img");
+    buttonSoundImg.classList.add("button");
+    buttonSoundImg.classList.add("button-sound-img");
+    buttonSoundImg.setAttribute('src', '../../assets/images/sound.png');
+
     blockOneRight.append(buttonRestart, buttonSave, buttonContinue, buttonAnswer, buttonRandom);
+
     blockOne.append(blockOneRight);
+    // buttonSound.append(buttonSoundImg);
+    blockOne.append(buttonSoundImg);
 
 		container.append(blockOne);
     document.body.append(container);
