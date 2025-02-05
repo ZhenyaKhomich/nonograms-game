@@ -109,18 +109,20 @@ export class PaintPoint {
         this.returnResult(
           this.countPixelPicture,
           this.countRightPixel,
-          this.seconds
+          this.seconds,
+          this.select
         );
       }
     });
   }
 
-  returnResult(col, colRight, seconds, timerStopHas) {
+  returnResult(col, colRight, seconds, select, timerStopHas) {
     if (col === colRight) {
       const result = [];
+      let select = document.querySelector("select");
 
       let level = null;
-      let picture = this.select.value;
+      let picture = this.select.options[select.selectedIndex].text;
 
       this.levels = document.querySelectorAll(".input-level");
 
@@ -130,12 +132,13 @@ export class PaintPoint {
         }
       });
 
-      this.results.pop();
+      this.results.shift();
+      console.log(this.results)
 
       result.push(this.seconds);
       result.push(level);
       result.push(picture);
-      this.results.unshift(result);
+      this.results.push(result);
 
       localStorage.setItem("results", JSON.stringify(this.results));
 
@@ -148,7 +151,6 @@ export class PaintPoint {
       modalText.innerHTML = `Great!! You have solved the nonogram in ${seconds} seconds!`;
       this.timerStopHas = true;
       this.audioWin.play();
-      console.log(this.audioWin)
       this.showResultsTable();
 
 
@@ -266,7 +268,7 @@ export class PaintPoint {
         this.paintPointBlack();
       }
 
-      this.seconds = Math.round(m * 60 + s);
+      this.seconds = Math.round(+m * 60 + +s);
       timer.innerHTML = `${m}:${s}`;
     }, 1000);
   }
@@ -378,7 +380,7 @@ export class PaintPoint {
   showResultsTable() {
     this.getResultsLocalStorage();
     const lines = document.querySelectorAll(".scoreLine");
-    const results = this.results;
+    const results =  structuredClone(this.results);
 
     results.sort((a, b) => a[0] - b[0]);
 

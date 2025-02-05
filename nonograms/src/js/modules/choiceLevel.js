@@ -17,7 +17,7 @@ export class ChoiceLevel {
 		let paintPoint = this.paintPoint;
     const inputLevels = document.querySelectorAll(".input-level");
 		const optionsPicture = document.querySelectorAll("option");
-    const select = document.querySelector("select");
+    let select = document.querySelector("select");
 
     inputLevels.forEach((el) => {
       el.onclick = function () {
