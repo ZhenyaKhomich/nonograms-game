@@ -8,6 +8,7 @@ export class PaintPoint {
   select = document.querySelector("select");
   options = document.querySelectorAll("option");
   audio = document.querySelector("audio");
+  audioWin = document.querySelector(".audioWin");
   sound = true;
   countPixelPicture = 0;
   countRightPixel = 0;
@@ -47,7 +48,11 @@ export class PaintPoint {
   }
 
   getTimerStopHasClickLevel() {
-    this.timerStopHasclickLevel = true;
+
+    console.log(this.seconds)
+    if(this.seconds > 0) {
+      this.timerStopHasclickLevel = true;
+    }
   }
 
   getResultsLocalStorage() {
@@ -142,7 +147,10 @@ export class PaintPoint {
       modalWindow.style.display = "flex";
       modalText.innerHTML = `Great!! You have solved the nonogram in ${seconds} seconds!`;
       this.timerStopHas = true;
+      this.audioWin.play();
+      console.log(this.audioWin)
       this.showResultsTable();
+
 
       closeImg.onclick = function () {
         modalDark.style.display = "none";
@@ -156,7 +164,7 @@ export class PaintPoint {
     let audio = this.audio;
     let sound = this.sound;
     if (sound) {
-      audio.play();
+      audio.play().catch(error => console.error("Ошибка воспроизведения:", error));
     }
     points.forEach((point) => {
       point.oncontextmenu = function (event) {

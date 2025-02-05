@@ -338,6 +338,10 @@ export class CreateElement {
     const audio = document.createElement("audio");
     audio.setAttribute("src", "assets/audio/but.mp3");
 
-    document.body.appendChild(audio);
+    const audioWin = document.createElement("audio");
+    audioWin.classList.add("audioWin");
+    audioWin.setAttribute("src", "assets/audio/win.mp3");
+
+    document.body.append(audio, audioWin);
   }
 }
