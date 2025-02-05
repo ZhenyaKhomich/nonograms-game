@@ -133,7 +133,6 @@ export class PaintPoint {
       });
 
       this.results.shift();
-      console.log(this.results)
 
       result.push(this.seconds);
       result.push(level);
